@@ -1,0 +1,11 @@
+---
+- name: "[EJ1] 2. OSPF Area 0"
+  hosts: routers
+  gather_facts: false
+  vars_files:
+    - ../group_vars/mpls_nodes.yml
+  tasks:
+    - name: Verificar vecindades OSPF de EJ1
+      cisco.ios.ios_command:
+        commands:
+          - show ip ospf neighbor

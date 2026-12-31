@@ -1,0 +1,11 @@
+---
+- name: "[EJ1] 5. VRF UIC2026 y bordes"
+  hosts: pe_routers,pe_extra
+  gather_facts: false
+  vars_files:
+    - ../group_vars/topology_uic2026.yml
+  tasks:
+    - name: Verificar tabla VRF UIC2026 de EJ1
+      cisco.ios.ios_command:
+        commands:
+          - show ip route vrf UIC2026

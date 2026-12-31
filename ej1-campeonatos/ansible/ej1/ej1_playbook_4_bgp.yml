@@ -1,0 +1,11 @@
+---
+- name: "[EJ1] 4. MP-BGP VPNv4 y Route Reflector"
+  hosts: route_reflectors,pe_routers,pe_extra
+  gather_facts: false
+  vars_files:
+    - ../group_vars/topology_uic2026.yml
+  tasks:
+    - name: Verificar resumen BGP VPNv4 de EJ1
+      cisco.ios.ios_command:
+        commands:
+          - show ip bgp vpnv4 all summary

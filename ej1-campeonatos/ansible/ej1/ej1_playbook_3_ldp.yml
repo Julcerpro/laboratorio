@@ -1,0 +1,12 @@
+---
+- name: "[EJ1] 3. MPLS y LDP"
+  hosts: p_routers,route_reflectors,pe_routers,pe_extra
+  gather_facts: false
+  vars_files:
+    - ../group_vars/mpls_nodes.yml
+  tasks:
+    - name: Verificar interfaces MPLS y LDP de EJ1
+      cisco.ios.ios_command:
+        commands:
+          - show mpls interfaces
+          - show mpls ldp neighbor
